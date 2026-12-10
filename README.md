@@ -14,7 +14,6 @@ GitHub Actions runs `collector/collect.py` every ~15 minutes and commits the res
 | aviationweather.gov METAR, all board airports | Weather at every origin/destination | `data/weather/metar_network_*.csv` |
 | [OpenSky](https://opensky-network.org) (anonymous) | Aircraft positions ~110 km around TLV → tail number (`icao24`) per callsign | `data/adsb/` |
 | [Open-Meteo](https://open-meteo.com) | Hourly 48h TLV forecast, one issue per hour | `data/forecast/` |
-| Home Front Command (oref.org.il) | Alerts — often geo-blocked outside Israel | `data/alerts/` |
 | [OurAirports](https://ourairports.com/data/) | IATA → ICAO map | `data/static/airports.csv` |
 
 `data/status.json` shows whether each source worked on the last run.

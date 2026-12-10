@@ -1,11 +1,14 @@
 name: collect
 
+# Triggered every 15 min by cron-job.org (workflow_dispatch), and on code pushes.
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "collector/**"
+      - "analysis/**"
+      - "tests/**"
       - ".github/workflows/**"
 
 permissions:
@@ -18,7 +21,12 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      # Optional: OpenSky API client (repo Settings -> Secrets and variables -> Actions).
+      # Without them the collector runs anonymously.
+      OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+      OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,11 +37,21 @@ jobs:
       - name: Collect
         run: python collector/collect.py
 
-      - name: Daily report (once a day, ~06:00 Israel)
+      - name: Aircraft database (tried once a day; the script skips if under 30 days old)
         if: always()
         run: |
-          if [ "$(date -u +%H)" = "04" ] && [ "$(date -u +%M)" -lt 15 ] || [ "${{ github.event_name }}" = "push" ]; then
-            pip install -q -r analysis/requirements.txt && python analysis/evaluate.py || echo "report failed"
+          if [ "${{ github.event_name }}" = "push" ] || { [ "$(date -u +%H)" = "04" ] && [ "$(date -u +%M)" -lt 15 ]; }; then
+            python collector/fetch_aircraft_db.py --deadline-s 300 || echo "aircraft db fetch failed"
+          fi
+
+      - name: Tests + daily report (on code push, and once a day ~06:00 Israel)
+        id: report
+        if: always()
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || { [ "$(date -u +%H)" = "04" ] && [ "$(date -u +%M)" -lt 15 ]; }; then
+            pip install -q -r analysis/requirements.txt
+            python -m pytest -q tests
+            python analysis/evaluate.py
           fi
 
       - name: Commit data

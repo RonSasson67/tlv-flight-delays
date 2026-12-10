@@ -1,0 +1,165 @@
+icao,iata,name,note
+ELY,LY,El Al Israel Airlines,
+ISR,6H,Israir Airlines,
+AIZ,IZ,Arkia Israeli Airlines,
+BBG,BZ,Bluebird Airways,
+HFA,E2,Air Haifa,verified: Wikipedia list of airlines of Israel
+ICL,5C,Challenge Airlines IL (cargo),
+FIE,3F,FlyOne Armenia,verified: airhex
+OOO,4L,OneClick Airways,verified: airhex (unusual ICAO; re-check if no matches)
+SQY,4V,Sky Up Nistru,verified: airhex
+FIA,5F,FlyOne,
+AEE,A3,Aegean Airlines,
+OAL,OA,Olympic Air,
+AZO,A4,Azimuth,uncertain ICAO
+AAL,AA,American Airlines,
+ACA,AC,Air Canada,
+AFR,AF,Air France,
+HOP,A5,Air France Hop,regional; often operates AF-numbered flights
+AIC,AI,Air India,
+AXB,IX,Air India Express,
+AMX,AM,Aeromexico,
+ARG,AR,Aerolineas Argentinas,
+ITY,AZ,ITA Airways,
+BRU,B2,Belavia,
+BAW,BA,British Airways,
+SHT,BA,British Airways Shuttle,callsign used on some BA flights; number differs from flight number
+CFE,BA,BA CityFlyer,operates BA-numbered flights
+BTI,BT,airBaltic,
+MFX,C6,Centrum Air,verified: Wikipedia
+CYP,CY,Cyprus Airways,uncertain ICAO for the 2017+ Cyprus Airways
+CFG,DE,Condor,
+DAL,DL,Delta Air Lines,
+UAE,EK,Emirates,
+ETH,ET,Ethiopian Airlines,
+EWG,EW,Eurowings,
+EWE,EW,Eurowings Europe,operates EW-numbered flights
+ETD,EY,Etihad Airways,
+LZB,FB,Bulgaria Air,
+FDB,FZ,flydubai,
+SEH,GQ,Sky Express,
+HYS,H4,HiSky Europe,verified: flightradar24
+HYM,H7,HiSky,verified: airhex
+SEY,HM,Air Seychelles,
+UZB,HY,Uzbekistan Airways,
+IBS,I2,Iberia Express,
+IBE,IB,Iberia,
+AHY,J2,Azerbaijan Airlines,
+ASL,JU,Air Serbia,
+KLM,KL,KLM Royal Dutch Airlines,
+KLC,WA,KLM Cityhopper,often operates KL-numbered flights
+KQA,KQ,Kenya Airways,
+LAN,LA,LATAM Airlines,
+TAM,JJ,LATAM Brasil,
+DLH,LH,Lufthansa,
+CLH,LH,Lufthansa CityLine,operates LH-numbered flights
+DLA,EN,Air Dolomiti,often operates LH-numbered flights
+LOT,LO,LOT Polish Airlines,
+SWR,LX,Swiss International Air Lines,
+EDW,WK,Edelweiss Air,
+CES,MU,China Eastern Airlines,
+ANA,NH,All Nippon Airways,
+AUA,OS,Austrian Airlines,
+QFA,QF,Qantas,
+TVS,QS,Smartwings,
+ROT,RO,TAROM,
+SAS,SK,Scandinavian Airlines,
+BEL,SN,Brussels Airlines,
+THA,TG,Thai Airways,
+TVF,TO,Transavia France,
+TRA,HV,Transavia,
+TAP,TP,TAP Air Portugal,
+TUS,U8,TUS Airways,
+UAL,UA,United Airlines,
+AEA,UX,Air Europa,
+HVN,VN,Vietnam Airlines,
+VIR,VS,Virgin Atlantic,
+VLG,VY,Vueling,
+WZZ,W6,Wizz Air,callsigns are alphanumeric (e.g. WZZ40VU) and do not match flight numbers
+WMT,W4,Wizz Air Malta,callsigns are alphanumeric
+WUK,W9,Wizz Air UK,callsigns are alphanumeric
+WAZ,5W,Wizz Air Abu Dhabi,
+RWZ,WZ,Red Wings,
+RYR,FR,Ryanair,callsigns are alphanumeric
+RUK,RK,Ryanair UK,
+MAY,AL,Malta Air,operates FR-numbered flights
+RYS,RR,Buzz,operates FR-numbered flights
+LDM,LW,Lauda Europe,uncertain IATA; operates FR-numbered flights
+EZY,U2,easyJet,callsigns are alphanumeric
+EJU,EC,easyJet Europe,operates U2-numbered flights
+EZS,DS,easyJet Switzerland,operates U2-numbered flights
+THY,TK,Turkish Airlines,
+PGT,PC,Pegasus Airlines,
+SXS,XQ,SunExpress,
+TKJ,VF,AJet,uncertain ICAO
+RJA,RJ,Royal Jordanian,
+MSR,MS,EgyptAir,
+MSC,SM,Air Cairo,
+GFA,GF,Gulf Air,
+ABY,G9,Air Arabia,
+QTR,QR,Qatar Airways,
+SVA,SV,Saudia,
+OMA,WY,Oman Air,
+KAC,KU,Kuwait Airways,
+MEA,ME,Middle East Airlines,
+AFL,SU,Aeroflot,
+AUI,PS,Ukraine International Airlines,
+SQP,PQ,SkyUp Airlines,uncertain ICAO
+NAX,DY,Norwegian Air Shuttle,
+NSZ,D8,Norwegian Air Sweden,uncertain; operates DY/D8-numbered flights
+FIN,AY,Finnair,
+ICE,FI,Icelandair,
+CSA,OK,Czech Airlines,
+CTN,OU,Croatia Airlines,
+JAF,TB,TUI fly Belgium,
+TFL,OR,TUI fly Netherlands,
+TUI,X3,TUIfly,
+TOM,BY,TUI Airways,
+EXS,LS,Jet2.com,
+ENT,E4,Enter Air,
+LGL,LG,Luxair,
+EIN,EI,Aer Lingus,
+VOE,V7,Volotea,
+SDR,SR,Sundair,uncertain
+MBU,DI,Marabu Airlines,uncertain
+OCN,4Y,Discover Airlines,
+MLD,9U,Air Moldova,
+TGZ,A9,Georgian Airways,
+KZR,KC,Air Astana,
+TAR,TU,Tunisair,
+RAM,AT,Royal Air Maroc,
+DAH,AH,Air Algerie,
+SAA,SA,South African Airways,
+SIA,SQ,Singapore Airlines,
+CPA,CX,Cathay Pacific,
+CCA,CA,Air China,
+CSN,CZ,China Southern Airlines,
+CHH,HU,Hainan Airlines,
+JAL,JL,Japan Airlines,
+KAL,KE,Korean Air,
+AAR,OZ,Asiana Airlines,
+EVA,BR,EVA Air,
+CAL,CI,China Airlines,
+MAS,MH,Malaysia Airlines,
+GIA,GA,Garuda Indonesia,
+PAL,PR,Philippine Airlines,
+ANZ,NZ,Air New Zealand,
+VOZ,VA,Virgin Australia,
+JST,JQ,Jetstar,
+IGO,6E,IndiGo,
+SWA,WN,Southwest Airlines,
+JBU,B6,JetBlue,
+ASA,AS,Alaska Airlines,
+FFT,F9,Frontier Airlines,
+NKS,NK,Spirit Airlines,
+WJA,WS,WestJet,
+GLO,G3,Gol,
+AZU,AD,Azul,
+AVA,AV,Avianca,
+CMP,CM,Copa Airlines,
+BCY,WX,CityJet,
+FDX,FX,FedEx (cargo),
+UPS,5X,UPS Airlines (cargo),
+GTI,5Y,Atlas Air (cargo),
+CLX,CV,Cargolux (cargo),
+TAY,3V,ASL Airlines Belgium (cargo),

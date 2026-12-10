@@ -10,7 +10,6 @@ Outputs (all under data/):
   weather/metar_network_*.csv METAR for every origin/destination on the board
   adsb/YYYY-MM-DD.csv        aircraft positions ~110 km around TLV (OpenSky)
   forecast/YYYY-MM-DD.csv    hourly 48h TLV forecast, one issue per hour
-  alerts/YYYY-MM.csv         Home Front Command alerts (if reachable)
   static/holidays.csv        Israeli holidays (fetched once)
   static/airports.csv        IATA -> ICAO map (OurAirports, fetched once)
 """
@@ -235,7 +234,7 @@ ADSB_FIELDS = ["poll_ts_utc", "icao24", "callsign", "origin_country", "time_posi
 
 
 def collect_adsb():
-    res = get_json(OPENSKY_URL, BBOX, timeout=30)
+    res = opensky_get(OPENSKY_URL, BBOX)
     rows = []
     for s in res.get("states") or []:
         rows.append([POLL_TS, s[0], (s[1] or "").strip(), s[2], s[3], s[5], s[6], s[7], s[8],
@@ -255,6 +254,14 @@ def collect_forecast():
     """Hourly 48h forecast, stored once per hour of issue so we know what was knowable when."""
     p = path("forecast", f"{NOW.strftime('%Y-%m-%d')}.csv")
     issued = NOW.strftime("%Y-%m-%dT%H:00Z")
+    if os.path.exists(p):  # migrate files written before the fetched_utc column existed
+        with open(p, encoding="utf-8") as f:
+            old = list(csv.reader(f))
+        if old and "fetched_utc" not in old[0]:
+            with open(p, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(old[0] + ["fetched_utc"])
+                w.writerows(r + [""] for r in old[1:])
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
             if any(r["issued_utc"] == issued for r in csv.DictReader(f)):
@@ -263,8 +270,8 @@ def collect_forecast():
     res = get_json(FORECAST_URL, {"latitude": 32.011, "longitude": 34.887, "hourly": ",".join(FORECAST_VARS),
                                   "wind_speed_unit": "kn", "forecast_hours": 48, "timezone": "GMT"})
     h = res["hourly"]
-    rows = [[issued, h["time"][i] + "Z"] + [h[v][i] for v in FORECAST_VARS] for i in range(len(h["time"]))]
-    append_csv(p, ["issued_utc", "valid_utc"] + FORECAST_VARS, rows)
+    rows = [[issued, h["time"][i] + "Z"] + [h[v][i] for v in FORECAST_VARS] + [POLL_TS] for i in range(len(h["time"]))]
+    append_csv(p, ["issued_utc", "valid_utc"] + FORECAST_VARS + ["fetched_utc"], rows)
     print(f"forecast: rows={len(rows)}")
 
 
@@ -294,6 +301,63 @@ def collect_alerts():
         append_csv(p, ["alert_date", "area", "title", "category"], rows)
     print(f"alerts: new={len(rows)}")
 
+# ---------------------------------------------------------------- OpenSky account (optional)
+OPENSKY_TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
+_token = None
+
+
+def opensky_token():
+    """OAuth2 client-credentials token from the OPENSKY_CLIENT_ID/SECRET env vars (GitHub secrets).
+    Returns None when the secrets are not configured - then everything runs anonymously."""
+    global _token
+    cid, sec = os.environ.get("OPENSKY_CLIENT_ID"), os.environ.get("OPENSKY_CLIENT_SECRET")
+    if not cid or not sec:
+        return None
+    if _token is None:
+        body = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": cid,
+                                       "client_secret": sec}).encode()
+        req = urllib.request.Request(OPENSKY_TOKEN_URL, data=body,
+                                     headers={"Content-Type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            _token = json.load(r)["access_token"]
+    return _token
+
+
+def opensky_get(url, params):
+    tok = opensky_token()
+    headers = {"User-Agent": "tlv-flight-delays/0.1"}
+    if tok:
+        headers["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+OPENSKY_FLIGHTS_URL = "https://opensky-network.org/api/flights/{kind}"
+OS_FLIGHT_FIELDS = ["icao24", "callsign", "firstSeen", "estDepartureAirport", "lastSeen",
+                    "estArrivalAirport", "estDepartureAirportHorizDistance", "estArrivalAirportHorizDistance"]
+
+
+def collect_opensky_flights():
+    """Once a day: yesterday's LLBG departures/arrivals with the aircraft (icao24) of each flight.
+    Needs the OpenSky API client secrets; skipped silently without them."""
+    if not opensky_token():
+        print("opensky_flights: no credentials, skipped")
+        return
+    day = datetime.fromordinal(NOW.toordinal() - 1).replace(tzinfo=timezone.utc)
+    p = path("opensky_flights", f"{day:%Y-%m-%d}.csv")
+    if os.path.exists(p):
+        return
+    begin, end = int(day.timestamp()), int(day.timestamp()) + 86400
+    rows = []
+    for kind in ("departure", "arrival"):
+        for f in opensky_get(OPENSKY_FLIGHTS_URL.format(kind=kind),
+                             {"airport": "LLBG", "begin": begin, "end": end}) or []:
+            rows.append([kind] + [(f.get(k) or "") if k != "callsign" else (f.get(k) or "").strip()
+                                  for k in OS_FLIGHT_FIELDS])
+    append_csv(p, ["kind"] + OS_FLIGHT_FIELDS, rows)
+    print(f"opensky_flights: {len(rows)}")
+
 
 if __name__ == "__main__":
     failed, status = [], {}
@@ -304,7 +368,7 @@ if __name__ == "__main__":
         ("metar_network", collect_metar_network),
         ("adsb", collect_adsb),
         ("forecast", collect_forecast),
-        ("alerts", collect_alerts),
+        ("opensky_flights", collect_opensky_flights),
     ]:
         try:
             fn()

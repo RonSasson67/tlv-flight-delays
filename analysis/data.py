@@ -21,7 +21,7 @@ FINAL_BAD = {"CANCELED"}
 
 def _il_to_utc(s: pd.Series) -> pd.Series:
     t = pd.to_datetime(s, errors="coerce")
-    return t.dt.tz_localize(IL_TZ, ambiguous="NaT", nonexistent="shift_forward").dt.tz_convert("UTC")
+    return t.dt.tz_localize(IL_TZ, ambiguous=True, nonexistent="shift_forward").dt.tz_convert("UTC")
 
 
 def load_changes() -> pd.DataFrame:
@@ -46,7 +46,7 @@ def build_flights(ch: pd.DataFrame) -> pd.DataFrame:
     final_seen = fin.groupby("flight_id")["poll_ts"].min()
 
     f = last[["CHOPER", "CHFLTN", "CHOPERD", "CHAORD", "CHLOC1", "CHLOC1T", "CHLOCCT",
-              "CHTERM", "CHRMINE", "sched", "est"]].copy()
+              "CHTERM", "CHCINT", "CHCKZN", "CHRMINE", "sched", "est"]].copy()
     f["first_seen"] = first_seen
     f["final_seen"] = final_seen
     f["status"] = f["CHRMINE"]
@@ -57,9 +57,10 @@ def build_flights(ch: pd.DataFrame) -> pd.DataFrame:
     f = f.reset_index()
 
     # Codeshares: same direction, scheduled time and airport, and identical final estimate/status.
-    grp_cols = ["CHAORD", "sched", "CHLOC1", "est", "status"]
+    # Check-in counters/zone separate distinct flights that share time, airport and estimate.
+    grp_cols = ["CHAORD", "sched", "CHLOC1", "est", "status", "CHCINT", "CHCKZN"]
     f["flight_no"] = f["CHOPER"] + f["CHFLTN"]
-    agg = (f.sort_values("first_seen")
+    agg = (f.sort_values(["first_seen", "CHOPER", "CHFLTN"], kind="stable")
              .groupby(grp_cols, dropna=False, sort=False)
              .agg(flight_ids=("flight_id", list), codes=("flight_no", list),
                   airline=("CHOPER", "first"), airline_name=("CHOPERD", "first"),
@@ -77,7 +78,8 @@ def build_flights(ch: pd.DataFrame) -> pd.DataFrame:
 
 def timeline(ch: pd.DataFrame) -> pd.DataFrame:
     """poll_ts, flight_id, est, status — every version, for as-of lookups."""
-    return ch[["flight_id", "poll_ts", "est", "CHRMINE"]].rename(columns={"CHRMINE": "status"})
+    return ch[["flight_id", "poll_ts", "sched", "est", "CHRMINE", "CHTERM"]].rename(
+        columns={"CHRMINE": "status", "CHTERM": "terminal_asof"})
 
 
 def load_metar(network: bool = False) -> pd.DataFrame:
@@ -87,6 +89,7 @@ def load_metar(network: bool = False) -> pd.DataFrame:
         return pd.DataFrame()
     m = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
     m["obs_time"] = pd.to_datetime(m["obs_time_utc"], utc=True)
+    m["avail"] = m["obs_time"] + pd.Timedelta(minutes=10)  # METAR is published a few minutes after obs
     m["visib_num"] = pd.to_numeric(m["visib"].astype(str).str.replace("+", "", regex=False), errors="coerce")
     m["has_wx"] = m["wxString"].notna() & (m["wxString"].astype(str).str.len() > 0)
     if "station" not in m:
@@ -101,6 +104,11 @@ def load_forecast() -> pd.DataFrame:
     fc = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
     fc["issued"] = pd.to_datetime(fc["issued_utc"], utc=True)
     fc["valid"] = pd.to_datetime(fc["valid_utc"], utc=True)
+    # When the forecast was actually fetched. Older rows lack fetched_utc: be conservative (+1h).
+    if "fetched_utc" in fc:
+        fc["avail"] = pd.to_datetime(fc["fetched_utc"], utc=True).fillna(fc["issued"] + pd.Timedelta(hours=1))
+    else:
+        fc["avail"] = fc["issued"] + pd.Timedelta(hours=1)
     return fc
 
 
