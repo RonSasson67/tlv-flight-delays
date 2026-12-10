@@ -16,6 +16,9 @@ IB_NUM = ["ib_slack_min", "ib_age_min", "ib_dist_km"]
 def _asof(left, right, left_on, right_on, by=None, cols=None, prefix=""):
     l = left.sort_values(left_on).copy()
     r = right.sort_values(right_on)[[right_on] + ([by] if by else []) + cols].copy()
+    # identical time resolution on both sides (newer pandas refuses us vs s)
+    l[left_on] = l[left_on].astype("datetime64[ns, UTC]")
+    r[right_on] = r[right_on].astype("datetime64[ns, UTC]")
     if by:  # pandas needs identical key dtypes on both sides
         l[by] = l[by].astype(str).astype(object)
         r[by] = r[by].astype(str).astype(object)
@@ -111,7 +114,7 @@ def build(flights: pd.DataFrame, tl: pd.DataFrame, horizon_h: float) -> pd.DataF
     # 2) Calendar (Israel local time)
     loc = f["sched"].dt.tz_convert("Asia/Jerusalem")
     f["hour"] = loc.dt.hour
-    f["dow"] = loc.dt.dayofweek
+    f["dow"] = loc.dt.day_of_week
     hol = load_holidays()
     d = loc.dt.strftime("%Y-%m-%d")
     nxt = (loc + pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")
