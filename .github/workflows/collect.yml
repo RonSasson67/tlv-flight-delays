@@ -49,9 +49,9 @@ jobs:
         if: always()
         run: |
           if [ "${{ github.event_name }}" = "push" ] || { [ "$(date -u +%H)" = "04" ] && [ "$(date -u +%M)" -lt 15 ]; }; then
-            pip install -q -r analysis/requirements.txt
-            python -m pytest -q tests
-            python analysis/evaluate.py
+            set -o pipefail
+            mkdir -p analysis/reports
+            { pip install -q -r analysis/requirements.txt && python -m pytest -q -x tests && python analysis/evaluate.py; } 2>&1 | tee analysis/reports/ci.log | tail -40
           fi
 
       - name: Commit data
