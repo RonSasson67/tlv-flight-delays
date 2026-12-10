@@ -1,86 +1,12 @@
 
 [notice] A new release of pip is available: 26.3 -> 26.3.1
 [notice] To update, run: pip install --upgrade pip
-...........................................................F
-=================================== FAILURES ===================================
-_____________________________ test_real_data_smoke _____________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d87e3462300>
-
-    @pytest.mark.skipif(not list((REAL_DATA / "changes").glob("*.csv")), reason="no real data yet")
-    def test_real_data_smoke(monkeypatch):
-        monkeypatch.setattr(data, "DATA", REAL_DATA)
-        ch, fl, tl = _pipeline(REAL_DATA)
-        assert len(fl) > 0 and fl["sched"].notna().all()
-        for h in HORIZONS:
->           mat = features.build(fl, tl, h)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-tests/test_pipeline.py:532: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-analysis/features.py:158: in build
-    f = _asof(f.sort_values("cutoff"), fc.rename(columns={"avail": "_i"}), "cutoff", "_i", by="valid",
-analysis/features.py:23: in _asof
-    out = pd.merge_asof(l, r, left_on=left_on, right_on=right_on,
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:913: in merge_asof
-    op = _AsOfMerge(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:2460: in __init__
-    _OrderedMerge.__init__(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:2372: in __init__
-    _MergeOperation.__init__(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:1022: in __init__
-    self._maybe_require_matching_dtypes(self.left_join_keys, self.right_join_keys)
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:2585: in _maybe_require_matching_dtypes
-    _check_dtype_match(lk, rk, i)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-left = <DatetimeArray>
-['2026-12-10 04:20:00+00:00', '2026-12-10 04:25:00+00:00',
- '2026-12-10 04:25:00+00:00', '2026-12-10 0...2-10 06:10:00+00:00', '2026-12-10 06:15:00+00:00',
- '2026-12-10 06:25:00+00:00']
-Length: 29, dtype: datetime64[us, UTC]
-right = <DatetimeArray>
-['2026-12-10 05:00:00+00:00', '2026-12-10 05:00:00+00:00',
- '2026-12-10 05:00:00+00:00', '2026-12-10 0...2-10 09:00:00+00:00',
- '2026-12-10 09:00:00+00:00', '2026-12-10 09:00:00+00:00']
-Length: 144, dtype: datetime64[s, UTC]
-i = 1
-
-    def _check_dtype_match(left: ArrayLike, right: ArrayLike, i: int) -> None:
-        if left.dtype != right.dtype:
-            if isinstance(left.dtype, CategoricalDtype) and isinstance(
-                right.dtype, CategoricalDtype
-            ):
-                # The generic error message is confusing for categoricals.
-                #
-                # In this function, the join keys include both the original
-                # ones of the merge_asof() call, and also the keys passed
-                # to its by= argument. Unordered but equal categories
-                # are not supported for the former, but will fail
-                # later with a ValueError, so we don't *need* to check
-                # for them here.
-                msg = (
-                    f"incompatible merge keys [{i}] {left.dtype!r} and "
-                    f"{right.dtype!r}, both sides category, but not equal ones"
-                )
-            else:
-                msg = (
-                    f"incompatible merge keys [{i}] {left.dtype!r} and "
-                    f"{right.dtype!r}, must be the same type"
-                )
->           raise MergeError(msg)
-E           pandas.errors.MergeError: incompatible merge keys [1] datetime64[us, UTC] and datetime64[s, UTC], must be the same type
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py:2581: MergeError
+............................................................             [100%]
 =============================== warnings summary ===============================
-tests/test_pipeline.py: 2097 warnings
+tests/test_pipeline.py: 2273 warnings
   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
   See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
     warnings.warn(
-
-tests/test_pipeline.py: 29 warnings
-  /home/runner/work/tlv-flight-delays/tlv-flight-delays/analysis/features.py:114: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
-    f["dow"] = loc.dt.dayofweek
 
 tests/test_pipeline.py::test_build_flights_recovers_truth
   /home/runner/work/tlv-flight-delays/tlv-flight-delays/tests/test_pipeline.py:94: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
@@ -91,7 +17,75 @@ tests/test_pipeline.py::test_synthetic_times_constant_offset_no_dst
     f = fl.assign(key=fl["flight_ids"].map(frozenset)).set_index("key").join(t, rsuffix="_true")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_pipeline.py::test_real_data_smoke - pandas.errors.MergeError: incompatible merge keys [1] datetime64[us, UTC] and datetime64[s, UTC], must be the same type
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-1 failed, 59 passed, 2128 warnings in 130.27s (0:02:10)
+60 passed, 2275 warnings in 69.68s (0:01:09)
+# Delay prediction report — 2026-12-10 08:25 UTC
+
+- polls: 8, 10.12 04:18 → 10.12 08:17 UTC
+- physical flights: 1437 (426 with codeshares), labelled: 469, canceled: 4
+- models available: HGB, LGBM, XGB
+
+# Data quality — 2026-12-10 08:25 UTC
+
+Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
+
+## Flags
+
+⚠️ 2026-12-10: only 13 polls of ~17 expected for the covered span
+⚠️ gap of 135 min between polls, ending 2026-12-10 07:08 UTC
+⚠️ 3 codeshare groups hold two codes of the same airline (distinct flights merged?) e.g. LO155, LY9252, LY9255; U8461, U8463; EY596, EY610, LY9606, LY9613
+⚠️ forecast issue gap of 180 min
+
+## Polls
+
+13 collector runs seen (8 with board changes), 2026-12-10 04:18 → 2026-12-10 08:24 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
+
+| UTC day | runs | with board changes | expected | largest gap (min) | gaps > 40 min |
+|---|---|---|---|---|---|
+| 2026-12-10 | 13 | 8 | 17 | 135 | 1 |
+
+## Sources (data/status.json)
+
+Last run: 2026-12-10T08:24:14Z (2 min ago)
+
+| source | status |
+|---|---|
+| flights | ok |
+| metar | ok |
+| holidays | ok |
+| metar_network | ok |
+| adsb | ok |
+| forecast | ok |
+| opensky_flights | ok |
+
+## Flights
+
+- change rows: 2468, flight numbers: 2143, physical flights: 1437
+- codeshares: 426 physical flights carry 1132 codes (max 5 codes on one flight); groups holding two codes of the same airline (suspect merge of distinct flights): 3
+- final status seen: 473 (4 canceled), not final yet: 964
+- scheduled > 6 h before the last poll but never final (left the board without DEPARTED/LANDED/CANCELED): 0 of 376 (0.0%)
+- estimate (CHPTOL) missing/unparseable: 0 rows, 0 flight numbers in their latest version, 0 final flights without a usable time
+- scheduled time (CHSTOL) unparseable (incl. DST-ambiguous hour): 0 rows
+- duplicate (poll, flight) rows: 0
+
+Status values (rows): A/CANCELED: 3, A/DELAYED: 3, A/FINAL: 74, A/LANDED: 334, A/LANDING: 23, A/NOT FINAL: 709, D/CANCELED: 1, D/DELAYED: 1, D/DEPARTED: 387, D/ON TIME: 933
+
+## Weather & forecast coverage
+
+- LLBG METAR: 15 obs, 12-10 01:20 → 12-10 08:20 UTC, largest gap 30 min
+- network METAR: 800 obs from 80 stations
+- forecast: 3 issues, largest gap 180 min
+
+
+## Q2 · Delay distribution (minutes, actual − scheduled)
+
+| direction   |   count |   mean |   std |   min |   10% |   50% |   90% |   max |
+|:------------|--------:|-------:|------:|------:|------:|------:|------:|------:|
+| A           |     219 |    3   |  29.3 |   -49 |   -25 |    -1 |  29.6 |   177 |
+| D           |     250 |   31.5 |  27.3 |  -196 |    13 |    27 |  51.1 |   193 |
+
+## Notes
+
+- 24h: only 0 labelled flights — need 250+
+- 6h: only 0 labelled flights — need 250+
+- 2h: only 29 labelled flights — need 250+
+- 1h: only 42 labelled flights — need 250+
