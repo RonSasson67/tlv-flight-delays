@@ -338,6 +338,14 @@ OS_FLIGHT_FIELDS = ["icao24", "callsign", "firstSeen", "estDepartureAirport", "l
                     "estArrivalAirport", "estDepartureAirportHorizDistance", "estArrivalAirportHorizDistance"]
 
 
+def check_opensky_auth():
+    """Reports in status.json whether the OpenSky API client works (raises if configured but failing)."""
+    if not (os.environ.get("OPENSKY_CLIENT_ID") and os.environ.get("OPENSKY_CLIENT_SECRET")):
+        raise RuntimeError("no credentials configured (running anonymously)")
+    opensky_token()
+    print("opensky_auth: token ok")
+
+
 def collect_opensky_flights():
     """Once a day: yesterday's LLBG departures/arrivals with the aircraft (icao24) of each flight.
     Needs the OpenSky API client secrets; skipped silently without them."""
@@ -368,6 +376,7 @@ if __name__ == "__main__":
         ("metar_network", collect_metar_network),
         ("adsb", collect_adsb),
         ("forecast", collect_forecast),
+        ("opensky_auth", check_opensky_auth),
         ("opensky_flights", collect_opensky_flights),
     ]:
         try:
