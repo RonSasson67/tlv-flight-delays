@@ -1,5 +1,7 @@
 # tlv-flight-delays
 
+📓 **Research notebook (refreshed daily):** [view on nbviewer](https://nbviewer.org/github/RonSasson67/tlv-flight-delays/blob/main/notebooks/tlv_delays_analysis.ipynb) · [on GitHub](notebooks/tlv_delays_analysis.ipynb)
+
 Data collection for a Ben Gurion (TLV) flight-delay prediction model — POC.
 
 GitHub Actions runs `collector/collect.py` every ~15 minutes and commits the results to `data/`.

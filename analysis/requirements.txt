@@ -6,3 +6,6 @@ xgboost-cpu
 matplotlib
 tabulate
 pytest
+nbformat
+nbconvert
+ipykernel
