@@ -33,3 +33,13 @@ Flight key: `CHOPER + CHFLTN + CHSTOL + CHAORD` (A = arrival, D = departure). Co
 ## Running manually
 
 Actions → **collect** → **Run workflow**.
+
+## Analysis
+
+`analysis/` holds the delay-prediction pipeline (pandas + scikit-learn):
+
+- `data.py` — replays `data/changes/` into one row per physical flight (codeshares merged), label = actual − scheduled in minutes.
+- `features.py` — features computed **as of** a cutoff (scheduled time − horizon), using only what was public then: the board's estimate, TLV METAR and forecast, weather at the other airport, airport load, delays of flights that finished in the last 2 h, calendar/holidays.
+- `evaluate.py` — for horizons 24/6/2/1 h compares: on-time, airline history, **the board's own estimate**, and a gradient-boosting model (median + 10/90 % interval). Time-based split. Writes `analysis/reports/latest.md`.
+
+The report is regenerated once a day (~06:00 Israel) by the collect workflow.
