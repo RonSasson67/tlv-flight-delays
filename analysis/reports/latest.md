@@ -1,31 +1,30 @@
-# Delay prediction report — 2026-12-10 08:25 UTC
+# Delay prediction report — 2026-12-10 08:32 UTC
 
 - polls: 8, 10.12 04:18 → 10.12 08:17 UTC
 - physical flights: 1437 (426 with codeshares), labelled: 469, canceled: 4
 - models available: HGB, LGBM, XGB
 
-# Data quality — 2026-12-10 08:25 UTC
+# Data quality — 2026-12-10 08:32 UTC
 
 Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
 
 ## Flags
 
-⚠️ 2026-12-10: only 13 polls of ~17 expected for the covered span
 ⚠️ gap of 135 min between polls, ending 2026-12-10 07:08 UTC
 ⚠️ 3 codeshare groups hold two codes of the same airline (distinct flights merged?) e.g. LO155, LY9252, LY9255; U8461, U8463; EY596, EY610, LY9606, LY9613
 ⚠️ forecast issue gap of 180 min
 
 ## Polls
 
-13 collector runs seen (8 with board changes), 2026-12-10 04:18 → 2026-12-10 08:24 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
+14 collector runs seen (8 with board changes), 2026-12-10 04:18 → 2026-12-10 08:30 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
 
 | UTC day | runs | with board changes | expected | largest gap (min) | gaps > 40 min |
 |---|---|---|---|---|---|
-| 2026-12-10 | 13 | 8 | 17 | 135 | 1 |
+| 2026-12-10 | 14 | 8 | 17 | 135 | 1 |
 
 ## Sources (data/status.json)
 
-Last run: 2026-12-10T08:24:14Z (2 min ago)
+Last run: 2026-12-10T08:30:31Z (2 min ago)
 
 | source | status |
 |---|---|
@@ -35,6 +34,7 @@ Last run: 2026-12-10T08:24:14Z (2 min ago)
 | metar_network | ok |
 | adsb | ok |
 | forecast | ok |
+| opensky_auth | ok |
 | opensky_flights | ok |
 
 ## Flights
@@ -52,7 +52,7 @@ Status values (rows): A/CANCELED: 3, A/DELAYED: 3, A/FINAL: 74, A/LANDED: 334, A
 ## Weather & forecast coverage
 
 - LLBG METAR: 15 obs, 12-10 01:20 → 12-10 08:20 UTC, largest gap 30 min
-- network METAR: 800 obs from 80 stations
+- network METAR: 823 obs from 80 stations
 - forecast: 3 issues, largest gap 180 min
 
 
