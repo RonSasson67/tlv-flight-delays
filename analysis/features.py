@@ -11,6 +11,7 @@ from data import load_airports, load_forecast, load_holidays, load_metar
 
 CAT_COLS = ["direction", "airline", "airport", "country", "terminal", "ib_status"]
 IB_NUM = ["ib_slack_min", "ib_age_min", "ib_dist_km"]
+ROT_NUM = ["rot_known", "rot_share", "rot_in_delay", "rot_in_landed", "rot_slack_min"]
 
 
 def _asof(left, right, left_on, right_on, by=None, cols=None, prefix=""):
@@ -111,6 +112,13 @@ def build(flights: pd.DataFrame, tl: pd.DataFrame, horizon_h: float) -> pd.DataF
     # 1b) Inbound aircraft (ADS-B): where was this flight's aircraft at the cutoff?
     f = _add_inbound(f, flights)
 
+    # 1c) Usual inbound flight (rotations learned from past OpenSky days) and its board estimate
+    try:
+        from rotations import add_rotation_features
+        f = add_rotation_features(f.reset_index(drop=True), flights, tl)
+    except Exception as e:  # optional source
+        print(f"rotation features skipped: {e!r}")
+
     # 2) Calendar (Israel local time)
     loc = f["sched"].dt.tz_convert("Asia/Jerusalem")
     f["hour"] = loc.dt.hour
@@ -180,6 +188,6 @@ def build(flights: pd.DataFrame, tl: pd.DataFrame, horizon_h: float) -> pd.DataF
 def feature_columns(df: pd.DataFrame) -> list:
     base = ["board_delay", "board_says_delayed", "hour", "dow", "holiday", "holiday_eve",
             "load_2h", "recent_n", "recent_mean_delay", "n_codes",
-            "hist_airline_mean", "hist_airline_n", "hist_route_mean", "hist_route_n"] + IB_NUM + CAT_COLS
+            "hist_airline_mean", "hist_airline_n", "hist_route_mean", "hist_route_n"] + IB_NUM + ROT_NUM + CAT_COLS
     extra = [c for c in df.columns if c.startswith(("tlv_", "fc_", "far_"))]
     return [c for c in base + extra if c in df.columns]
