@@ -28,7 +28,11 @@ jobs:
       OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
       OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
     steps:
+      # Check out the branch head at run time, not the (possibly stale) commit that queued this run,
+      # so two runs never append to the same data files from different starting points.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
