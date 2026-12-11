@@ -79,9 +79,18 @@ def fetch_board():
 
 
 def collect_flights():
-    board = fetch_board()
+    # data.gov.il occasionally returns an empty board for a moment (seen twice on 11.12) -
+    # retry before giving up, so a transient blip doesn't cost a poll.
+    import time
+    board = []
+    for attempt in range(3):
+        board = fetch_board()
+        if board:
+            break
+        print(f"flights: empty board, retry {attempt + 1}/2")
+        time.sleep(20)
     if not board:
-        raise RuntimeError("IAA board returned 0 rows")
+        raise RuntimeError("IAA board returned 0 rows (3 attempts)")
 
     state_p = path("state", "latest.csv")
     prev = {}
