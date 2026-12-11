@@ -3,7 +3,7 @@
 [notice] To update, run: pip install --upgrade pip
 ....................................................................     [100%]
 =============================== warnings summary ===============================
-tests/test_pipeline.py: 3415 warnings
+tests/test_pipeline.py: 3427 warnings
   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
   See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
     warnings.warn(
@@ -17,14 +17,14 @@ tests/test_pipeline.py::test_synthetic_times_constant_offset_no_dst
     f = fl.assign(key=fl["flight_ids"].map(frozenset)).set_index("key").join(t, rsuffix="_true")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-68 passed, 3417 warnings in 249.60s (0:04:09)
-# Delay prediction report — 2026-12-11 04:56 UTC
+68 passed, 3429 warnings in 144.97s (0:02:24)
+# Delay prediction report — 2026-12-11 05:04 UTC
 
-- polls: 86, 10.12 04:18 → 11.12 04:45 UTC
-- physical flights: 1817 (552 with codeshares), labelled: 862, canceled: 6
+- polls: 87, 10.12 04:18 → 11.12 05:00 UTC
+- physical flights: 1823 (554 with codeshares), labelled: 868, canceled: 6
 - models available: HGB, LGBM, XGB
 
-# Data quality — 2026-12-11 04:56 UTC
+# Data quality — 2026-12-11 05:04 UTC
 
 Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
 
@@ -36,16 +36,16 @@ Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
 
 ## Polls
 
-99 collector runs seen (86 with board changes), 2026-12-10 04:18 → 2026-12-11 04:52 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
+101 collector runs seen (87 with board changes), 2026-12-10 04:18 → 2026-12-11 05:01 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
 
 | UTC day | runs | with board changes | expected | largest gap (min) | gaps > 40 min |
 |---|---|---|---|---|---|
 | 2026-12-10 | 78 | 68 | 79 | 135 | 1 |
-| 2026-12-11 | 21 | 18 | 20 | 15 | 0 |
+| 2026-12-11 | 23 | 19 | 21 | 15 | 0 |
 
 ## Sources (data/status.json)
 
-Last run: 2026-12-11T04:52:06Z (5 min ago)
+Last run: 2026-12-11T05:01:54Z (3 min ago)
 
 | source | status |
 |---|---|
@@ -60,10 +60,10 @@ Last run: 2026-12-11T04:52:06Z (5 min ago)
 
 ## Flights
 
-- change rows: 4708, flight numbers: 2730, physical flights: 1817
-- codeshares: 552 physical flights carry 1465 codes (max 5 codes on one flight); groups holding two codes of the same airline (suspect merge of distinct flights): 4
-- final status seen: 868 (6 canceled), not final yet: 949
-- scheduled > 6 h before the last poll but never final (left the board without DEPARTED/LANDED/CANCELED): 1 of 797 (0.1%)
+- change rows: 4728, flight numbers: 2738, physical flights: 1823
+- codeshares: 554 physical flights carry 1469 codes (max 5 codes on one flight); groups holding two codes of the same airline (suspect merge of distinct flights): 4
+- final status seen: 874 (6 canceled), not final yet: 949
+- scheduled > 6 h before the last poll but never final (left the board without DEPARTED/LANDED/CANCELED): 1 of 801 (0.1%)
 - estimate (CHPTOL) missing/unparseable: 0 rows, 0 flight numbers in their latest version, 0 final flights without a usable time
 - scheduled time (CHSTOL) unparseable (incl. DST-ambiguous hour): 0 rows
 - duplicate (poll, flight) rows: 0
@@ -74,21 +74,21 @@ Examples of flights that never got a final status:
 |---|---|---|---|
 | IZ909 | D | OTP | 2026-12-10 21:45 |
 
-Status values (rows): A/CANCELED: 5, A/DELAYED: 21, A/FINAL: 510, A/LANDED: 642, A/LANDING: 414, A/NOT FINAL: 1033, D/CANCELED: 1, D/DELAYED: 9, D/DEPARTED: 672, D/EARLY: 1, D/ON TIME: 1400
+Status values (rows): A/CANCELED: 5, A/DELAYED: 21, A/FINAL: 511, A/LANDED: 643, A/LANDING: 417, A/NOT FINAL: 1033, D/CANCELED: 1, D/DELAYED: 9, D/DEPARTED: 677, D/EARLY: 1, D/ON TIME: 1410
 
 ## Weather & forecast coverage
 
-- LLBG METAR: 55 obs, 12-10 01:20 → 12-11 04:20 UTC, largest gap 30 min
-- network METAR: 3872 obs from 82 stations
-- forecast: 23 issues, largest gap 180 min
+- LLBG METAR: 56 obs, 12-10 01:20 → 12-11 04:50 UTC, largest gap 30 min
+- network METAR: 3914 obs from 82 stations
+- forecast: 24 issues, largest gap 180 min
 
 
 ## Q2 · Delay distribution (minutes, actual − scheduled)
 
 | direction   |   count |   mean |   std |   min |   10% |   50% |   90% |   max |
 |:------------|--------:|-------:|------:|------:|------:|------:|------:|------:|
-| A           |     425 |    4.6 |  29.2 |   -49 |   -24 |     0 |  36.6 |   177 |
-| D           |     437 |   32.7 |  26.4 |  -196 |    13 |    27 |  58.4 |   193 |
+| A           |     426 |    4.9 |  29.7 |   -49 |   -24 |     0 |  37   |   177 |
+| D           |     442 |   32.6 |  26.3 |  -196 |    13 |    27 |  57.9 |   193 |
 
 ## Q3/Q4 · Results on the test period
 
@@ -96,27 +96,27 @@ MAE = mean absolute error in minutes (lower is better); within15 = % predicted w
 
 |                 |   horizon_h |   MAE |   bias |   within15 |   n |
 |:----------------|------------:|------:|-------:|-----------:|----:|
-| B0 on time      |           6 |  22.6 |  -13.3 |       39.2 | 102 |
-| B1 history      |           6 |  17.7 |   -0.6 |       54.9 | 102 |
-| B2 board        |           6 |  21.3 |  -14   |       41.2 | 102 |
-| B3 board+offset |           6 |  15.8 |   -1   |       64.7 | 102 |
-| HGB             |           6 |  17.5 |   -3.9 |       52.9 | 102 |
-| LGBM            |           6 |  17.8 |   -2.8 |       51   | 102 |
-| XGB             |           6 |  18.8 |    0.4 |       52.9 | 102 |
-| B0 on time      |           2 |  22.6 |  -13.1 |       42.5 | 127 |
-| B1 history      |           2 |  18.9 |    1.8 |       53.5 | 127 |
-| B2 board        |           2 |  17.4 |  -11.1 |       54.3 | 127 |
-| B3 board+offset |           2 |  13   |    1.9 |       73.2 | 127 |
-| HGB             |           2 |  13.6 |   -0.5 |       63.8 | 127 |
-| LGBM            |           2 |  13.7 |    1   |       65.4 | 127 |
-| XGB             |           2 |  15.5 |    1.9 |       58.3 | 127 |
-| B0 on time      |           1 |  23.5 |  -13.8 |       41.2 | 131 |
-| B1 history      |           1 |  19.5 |    0.6 |       54.2 | 131 |
-| B2 board        |           1 |  14.7 |   -8.9 |       61.8 | 131 |
-| B3 board+offset |           1 |   9.9 |    2.7 |       80.9 | 131 |
-| HGB             |           1 |  11.9 |    2.4 |       71.8 | 131 |
-| LGBM            |           1 |  12.4 |    1.8 |       70.2 | 131 |
-| XGB             |           1 |  14.4 |    1.5 |       62.6 | 131 |
+| B0 on time      |           6 |  23.8 |  -15.2 |       36.5 | 104 |
+| B1 history      |           6 |  18.4 |   -1.4 |       54.8 | 104 |
+| B2 board        |           6 |  21.8 |  -15.1 |       38.5 | 104 |
+| B3 board+offset |           6 |  15.8 |   -1.3 |       65.4 | 104 |
+| HGB             |           6 |  17.4 |   -4.2 |       55.8 | 104 |
+| LGBM            |           6 |  17.6 |   -3.3 |       54.8 | 104 |
+| XGB             |           6 |  19.3 |    1.1 |       51.9 | 104 |
+| B0 on time      |           2 |  23.7 |  -14.5 |       39.7 | 131 |
+| B1 history      |           2 |  19.4 |    1.2 |       54.2 | 131 |
+| B2 board        |           2 |  18   |  -12   |       51.1 | 131 |
+| B3 board+offset |           2 |  13.1 |    1.6 |       73.3 | 131 |
+| HGB             |           2 |  13.6 |   -0.6 |       67.9 | 131 |
+| LGBM            |           2 |  14.1 |    0.2 |       62.6 | 131 |
+| XGB             |           2 |  15.6 |    1.6 |       58   | 131 |
+| B0 on time      |           1 |  23.3 |  -14.3 |       40.6 | 133 |
+| B1 history      |           1 |  19   |    1.1 |       54.9 | 133 |
+| B2 board        |           1 |  15.2 |   -9.4 |       59.4 | 133 |
+| B3 board+offset |           1 |  10.1 |    3.2 |       81.2 | 133 |
+| HGB             |           1 |  11.5 |    1.2 |       74.4 | 133 |
+| LGBM            |           1 |  12.5 |    3.5 |       72.2 | 133 |
+| XGB             |           1 |  13.5 |    1   |       63.9 | 133 |
 
 ![MAE by horizon](mae_by_horizon.png)
 
@@ -126,18 +126,18 @@ Minutes of MAE lost when the feature is shuffled — higher = more useful.
 
 |                   |   6h (HGB) |   2h (HGB) |   1h (HGB) |
 |:------------------|-----------:|-----------:|-----------:|
-| board_delay       |       0    |       6.15 |      10.2  |
-| hist_airline_mean |       1.67 |       0.61 |       1.25 |
-| ib_status         |       0    |       1.02 |       0.03 |
-| direction         |       0.36 |      -0.03 |       0.42 |
-| n_codes           |       0.14 |       0.12 |       0.1  |
-| hist_airline_n    |      -0.12 |       0.08 |       0.31 |
-| airline           |      -0.03 |       0.04 |       0.12 |
-| country           |       0.07 |      -0.03 |       0.04 |
-| far_wspd          |       0    |       0.03 |       0.04 |
-| load_2h           |      -0.01 |       0.08 |      -0.05 |
-| far_has_wx        |      -0    |       0.01 |       0.01 |
-| fc_wind_gusts_10m |       0    |      -0    |       0.01 |
+| board_delay       |       0    |       6.95 |       9.66 |
+| hist_airline_mean |       1.25 |       0.92 |       1.74 |
+| ib_status         |       0    |       1.17 |       0.04 |
+| n_codes           |       0.25 |       0.06 |       0.07 |
+| hist_airline_n    |      -0.06 |       0.1  |       0.24 |
+| country           |       0.18 |      -0.01 |      -0.05 |
+| airline           |       0.05 |      -0.02 |       0.05 |
+| far_visib_num     |      -0    |       0.02 |       0    |
+| fc_wind_gusts_10m |       0.01 |       0    |       0.01 |
+| rot_in_landed     |       0    |       0    |       0    |
+| tlv_visib_num     |       0    |       0    |       0    |
+| rot_share         |       0    |       0    |       0    |
 
 ## Q6 · Is the 80% interval honest?
 
@@ -145,10 +145,10 @@ Share of test flights inside the predicted 80% range (target: 80). "raw" = quant
 
 |                                |   6h |   2h |   1h |
 |:-------------------------------|-----:|-----:|-----:|
-| raw: inside 80%                | 51   | 52.8 | 60.3 |
-| raw: median width (min)        | 34.5 | 26.6 | 31.8 |
-| calibrated: inside 80%         | 84.3 | 70.1 | 87   |
-| calibrated: median width (min) | 56.9 | 37   | 47.9 |
+| raw: inside 80%                | 53.8 | 50.4 | 67.7 |
+| raw: median width (min)        | 32.7 | 24.7 | 34.4 |
+| calibrated: inside 80%         | 77.9 | 74   | 86.5 |
+| calibrated: median width (min) | 51.6 | 37.9 | 46.4 |
 
 ## Q7 · Learning curve (does more data help?)
 
@@ -156,109 +156,11 @@ Not enough days yet.
 
 ## Notes
 
-- 24h: only 4 labelled flights — need 250+
-- 6h: train 10.12–10.12 (236), test 10.12–11.12 (102)
-- 2h: train 10.12–10.12 (295), test 10.12–11.12 (127)
-- 1h: train 10.12–10.12 (304), test 10.12–11.12 (131)
+- 24h: only 8 labelled flights — need 250+
+- 6h: train 10.12–10.12 (240), test 10.12–11.12 (104)
+- 2h: train 10.12–10.12 (297), test 10.12–11.12 (131)
+- 1h: train 10.12–10.12 (308), test 10.12–11.12 (133)
 wrote /home/runner/work/tlv-flight-delays/tlv-flight-delays/notebooks/tlv_delays_analysis.ipynb (21 cells)
 [NbConvertApp] Converting notebook notebooks/tlv_delays_analysis.ipynb to notebook
 [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/bin/jupyter-nbconvert", line 6, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/jupyter_core/application.py", line 284, in launch_instance
-    super().launch_instance(argv=argv, **kwargs)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/traitlets/config/application.py", line 1080, in launch_instance
-    app.start()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 426, in start
-    self.convert_notebooks()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 603, in convert_notebooks
-    self.convert_single_notebook(notebook_filename)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 569, in convert_single_notebook
-    output, resources = self.export_single_notebook(
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 493, in export_single_notebook
-    output, resources = self.exporter.from_filename(
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 200, in from_filename
-    return self.from_file(f, resources=resources, **kw)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 219, in from_file
-    return self.from_notebook_node(
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/exporters/notebook.py", line 36, in from_notebook_node
-    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 154, in from_notebook_node
-    nb_copy, resources = self._preprocess(nb_copy, resources)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 352, in _preprocess
-    nbc, resc = preprocessor(nbc, resc)
-                ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/preprocessors/base.py", line 48, in __call__
-    return self.preprocess(nb, resources)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py", line 111, in preprocess
-    self.preprocess_cell(cell, resources, index)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py", line 132, in preprocess_cell
-    cell = self.execute_cell(cell, index, store_history=True)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
-    return loop.run_until_complete(inner)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbclient/client.py", line 1062, in async_execute_cell
-    await self._check_raise_for_error(cell, cell_index, exec_reply)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
-    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
-nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
-------------------
-import evaluate
-rows, notes = [], []
-from features import build
-for h in [24, 6, 2, 1]:
-    r, err = evaluate.run_horizon(flights, tl, h, 0.3)
-    if err:
-        notes.append(f"אופק {h:g} שעות: {len(build(flights, tl, h))} טיסות"); continue
-    res, info, _ = r
-    rows.append(res)
-if rows:
-    R = pd.concat(rows).reset_index().rename(columns={"index": "method"})
-    keep = ["B2 board", "B3 board+offset"] + [m for m in ["HGB", "LGBM", "XGB"] if m in set(R["method"])]
-    P_ = R[R["method"].isin(keep)].pivot_table(index="horizon_h", columns="method", values="MAE").sort_index(ascending=False)
-    fig, ax = plt.subplots()
-    cols = {"B2 board": "#b3b3b3", "B3 board+offset": TEXT2, "HGB": BLUE, "LGBM": ORANGE, "XGB": AQUA}
-    w = 0.8 / len(P_.columns)
-    for i, c in enumerate(P_.columns):
-        ax.bar(np.arange(len(P_)) + i * w, P_[c], width=w * 0.92, color=cols.get(c, BLUE), label=c)
-    ax.set_xticks(np.arange(len(P_)) + w * (len(P_.columns) - 1) / 2, [f"{h:g}h" for h in P_.index])
-    ax.set_title("Model vs. board: mean absolute error on the test period")
-    ax.set_xlabel("hours before scheduled time"); ax.set_ylabel("MAE (min)"); ax.legend(fontsize=8, ncol=3)
-    caption(ax, "Time-based split: train on earlier days, test on later ones. Grey = baselines from the board.")
-    done()
-    display(R.round(1))
-    Rb = R.set_index(["horizon_h", "method"])["MAE"]
-    lines = []
-    for h in sorted(R["horizon_h"].unique(), reverse=True):
-        best = min(Rb[h][m] for m in ["HGB", "LGBM", "XGB"] if m in Rb[h])
-        b3 = Rb[h]["B3 board+offset"]
-        verdict = "המודל טוב יותר" if best < b3 - 0.5 else ("תיקו" if abs(best - b3) <= 0.5 else "הלוח עם תיקון קבוע טוב יותר")
-        lines.append(f"- **{h:g} שעות לפני:** מודל {best:.1f} דקות · לוח עם תיקון קבוע {b3:.1f} דקות → {verdict}")
-    rtl("**השוואה מול הרף האמיתי** (הלוח + תיקון קבוע שנלמד מהאימון):
-" + "
-".join(lines))
-else:
-    rtl("**המודל עוד לא רץ על דאטה אמיתי.** כדי להשוות באופן הוגן צריך לפחות 250 טיסות מתויגות לכל אופק, עם הפרדה בזמן בין אימון לבדיקה. כרגע יש: " +
-        " · ".join(notes) + ".\n\nהקוד מוכן ונבדק על דאטה מדומה (ראו `tests/`). התוצאות יופיעו כאן אוטומטית כשיצטבר מספיק דאטה.")
-------------------
-
-
-  [36mCell[39m[36m [39m[32mIn[11][39m[32m, line 32[39m
-[31m    [39m[31mrtl("**השוואה מול הרף האמיתי** (הלוח + תיקון קבוע שנלמד מהאימון):[39m
-        ^
-[31mSyntaxError[39m[31m:[39m unterminated string literal (detected at line 32)
-
-
+[NbConvertApp] Writing 531802 bytes to notebooks/tlv_delays_analysis.ipynb
