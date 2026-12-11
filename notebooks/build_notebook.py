@@ -304,7 +304,7 @@ from features import build
 for h in [24, 6, 2, 1]:
     r, err = evaluate.run_horizon(flights, tl, h, 0.3)
     if err:
-        notes.append(f"אופק {h:g} שעות: {len(build(flights, tl, h))} טיסות"); continue
+        notes.append(f"אופק {'של שעה' if h == 1 else f'{h:g} שעות'}: {len(build(flights, tl, h))} טיסות"); continue
     res, info, _ = r
     rows.append(res)
 if rows:
@@ -328,8 +328,8 @@ if rows:
         best = min(Rb[h][m] for m in ["HGB", "LGBM", "XGB"] if m in Rb[h])
         b3 = Rb[h]["B3 board+offset"]
         verdict = "המודל טוב יותר" if best < b3 - 0.5 else ("תיקו" if abs(best - b3) <= 0.5 else "הלוח עם תיקון קבוע טוב יותר")
-        lines.append(f"- **{h:g} שעות לפני:** מודל {best:.1f} דקות · לוח עם תיקון קבוע {b3:.1f} דקות → {verdict}")
-    rtl("**השוואה מול הרף האמיתי** (הלוח + תיקון קבוע שנלמד מהאימון):\n" + "\n".join(lines))
+        lines.append(f"- **{'שעה' if h == 1 else f'{h:g} שעות'} לפני:** מודל {best:.1f} דקות · לוח עם תיקון קבוע {b3:.1f} דקות → {verdict}")
+    rtl("**השוואה מול הרף האמיתי** (הלוח + תיקון קבוע שנלמד מהאימון):\\n" + "\\n".join(lines))
 else:
     rtl("**המודל עוד לא רץ על דאטה אמיתי.** כדי להשוות באופן הוגן צריך לפחות 250 טיסות מתויגות לכל אופק, עם הפרדה בזמן בין אימון לבדיקה. כרגע יש: " +
         " · ".join(notes) + ".\\n\\nהקוד מוכן ונבדק על דאטה מדומה (ראו `tests/`). התוצאות יופיעו כאן אוטומטית כשיצטבר מספיק דאטה.")
