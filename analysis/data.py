@@ -24,6 +24,22 @@ def _il_to_utc(s: pd.Series) -> pd.Series:
     return t.dt.tz_localize(IL_TZ, ambiguous=True, nonexistent="shift_forward").dt.tz_convert("UTC")
 
 
+def _fix_date_rollover(sched: pd.Series, est: pd.Series) -> pd.Series:
+    """The board sometimes shows an estimate with the wrong date around midnight
+    (e.g. sched 11.12 03:00, est 10.12 03:06 = "-1434 min"). If shifting by a whole day
+    brings the estimate within -6h..+18h of schedule, apply the shift; if not, drop it."""
+    d = (est - sched).dt.total_seconds() / 60
+    ok = d.between(-360, 1080)
+    out = est.copy()
+    for k in (1, -1):
+        dk = d + k * 1440
+        fix = ~ok & dk.between(-360, 1080)
+        out[fix] = est[fix] + pd.Timedelta(days=k)
+        ok = ok | fix
+    out[~ok & est.notna()] = pd.NaT
+    return out
+
+
 def load_changes() -> pd.DataFrame:
     files = sorted((DATA / "changes").glob("*.csv"))
     if not files:
@@ -31,7 +47,7 @@ def load_changes() -> pd.DataFrame:
     df = pd.concat((pd.read_csv(f, dtype=str, keep_default_na=False) for f in files), ignore_index=True)
     df["poll_ts"] = pd.to_datetime(df["poll_ts_utc"], utc=True)
     df["sched"] = _il_to_utc(df["CHSTOL"])
-    df["est"] = _il_to_utc(df["CHPTOL"])
+    df["est"] = _fix_date_rollover(df["sched"], _il_to_utc(df["CHPTOL"]))
     df["flight_id"] = df[KEY].agg("|".join, axis=1)
     return df.sort_values(["flight_id", "poll_ts"]).reset_index(drop=True)
 

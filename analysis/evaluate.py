@@ -3,7 +3,8 @@
 For each horizon (hours before scheduled time) we compare, on a later test period:
   B0  on time        -> predict 0
   B1  history        -> median delay of (airline, direction) in the train period
-  B2  board          -> the estimate shown on the IAA board at the cutoff  (main baseline)
+  B2  board          -> the estimate shown on the IAA board at the cutoff
+  B3  board+offset   -> B2 + constant per-direction correction learned on train  (main baseline)
   HGB / LGBM / XGB   -> gradient boosting, median (L1) objective, all as-of features
 plus an 80% interval (10th–90th percentile HGB models).
 
@@ -99,6 +100,11 @@ def run_horizon(flights, tl, h, test_frac):
     b1 = te.set_index(["airline", "direction"]).index.map(hist).to_numpy(dtype=float)
     rows["B1 history"] = metrics(y_te, np.where(np.isnan(b1), np.median(y_tr), b1))
     rows["B2 board"] = metrics(y_te, te["board_delay"].fillna(0).values)
+    # B3: the board plus a constant per-direction correction learned on train (departures: the board
+    # reports takeoff, so a near-constant taxi gap). The model must beat this, not just the raw board.
+    off = (tr["delay_min"] - tr["board_delay"].fillna(0)).groupby(tr["direction"].astype(str)).median()
+    b3 = te["board_delay"].fillna(0).values + te["direction"].astype(str).map(off).fillna(0).values
+    rows["B3 board+offset"] = metrics(y_te, b3)
 
     fitted = {}
     for name, m in models().items():
@@ -162,7 +168,7 @@ def chart_horizons(tab, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    keep = ["B0 on time", "B1 history", "B2 board"] + [m for m in ("HGB", "LGBM", "XGB") if m in tab.index]
+    keep = ["B0 on time", "B1 history", "B2 board", "B3 board+offset"] + [m for m in ("HGB", "LGBM", "XGB") if m in tab.index]
     piv = tab.reset_index().pivot_table(index="horizon_h", columns="index", values="MAE")[keep]
     piv = piv.sort_index(ascending=False)
     ax = piv.plot(kind="bar", figsize=(8, 4.5), width=0.8)
@@ -238,7 +244,7 @@ def main():
         tab = pd.concat(tables)
         out += ["## Q3/Q4 · Results on the test period", "",
                 "MAE = mean absolute error in minutes (lower is better); within15 = % predicted within "
-                "±15 min; bias > 0 = predicts too late. **B2 board** is the baseline to beat.", "",
+                "±15 min; bias > 0 = predicts too late. **B3 board+offset** is the baseline to beat.", "",
                 tab.round(1).to_markdown(), ""]
         try:
             chart_horizons(tab, REPORTS / "mae_by_horizon.png")

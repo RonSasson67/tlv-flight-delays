@@ -309,19 +309,27 @@ for h in [24, 6, 2, 1]:
     rows.append(res)
 if rows:
     R = pd.concat(rows).reset_index().rename(columns={"index": "method"})
-    keep = ["B2 board"] + [m for m in ["HGB", "LGBM", "XGB"] if m in set(R["method"])]
+    keep = ["B2 board", "B3 board+offset"] + [m for m in ["HGB", "LGBM", "XGB"] if m in set(R["method"])]
     P_ = R[R["method"].isin(keep)].pivot_table(index="horizon_h", columns="method", values="MAE").sort_index(ascending=False)
     fig, ax = plt.subplots()
-    cols = {"B2 board": TEXT2, "HGB": BLUE, "LGBM": ORANGE, "XGB": AQUA}
+    cols = {"B2 board": "#b3b3b3", "B3 board+offset": TEXT2, "HGB": BLUE, "LGBM": ORANGE, "XGB": AQUA}
     w = 0.8 / len(P_.columns)
     for i, c in enumerate(P_.columns):
         ax.bar(np.arange(len(P_)) + i * w, P_[c], width=w * 0.92, color=cols.get(c, BLUE), label=c)
     ax.set_xticks(np.arange(len(P_)) + w * (len(P_.columns) - 1) / 2, [f"{h:g}h" for h in P_.index])
     ax.set_title("Model vs. board: mean absolute error on the test period")
-    ax.set_xlabel("hours before scheduled time"); ax.set_ylabel("MAE (min)"); ax.legend(fontsize=8, ncol=4)
-    caption(ax, "Time-based split: train on earlier days, test on later ones.")
+    ax.set_xlabel("hours before scheduled time"); ax.set_ylabel("MAE (min)"); ax.legend(fontsize=8, ncol=3)
+    caption(ax, "Time-based split: train on earlier days, test on later ones. Grey = baselines from the board.")
     done()
     display(R.round(1))
+    Rb = R.set_index(["horizon_h", "method"])["MAE"]
+    lines = []
+    for h in sorted(R["horizon_h"].unique(), reverse=True):
+        best = min(Rb[h][m] for m in ["HGB", "LGBM", "XGB"] if m in Rb[h])
+        b3 = Rb[h]["B3 board+offset"]
+        verdict = "המודל טוב יותר" if best < b3 - 0.5 else ("תיקו" if abs(best - b3) <= 0.5 else "הלוח עם תיקון קבוע טוב יותר")
+        lines.append(f"- **{h:g} שעות לפני:** מודל {best:.1f} דקות · לוח עם תיקון קבוע {b3:.1f} דקות → {verdict}")
+    rtl("**השוואה מול הרף האמיתי** (הלוח + תיקון קבוע שנלמד מהאימון):\n" + "\n".join(lines))
 else:
     rtl("**המודל עוד לא רץ על דאטה אמיתי.** כדי להשוות באופן הוגן צריך לפחות 250 טיסות מתויגות לכל אופק, עם הפרדה בזמן בין אימון לבדיקה. כרגע יש: " +
         " · ".join(notes) + ".\\n\\nהקוד מוכן ונבדק על דאטה מדומה (ראו `tests/`). התוצאות יופיעו כאן אוטומטית כשיצטבר מספיק דאטה.")
