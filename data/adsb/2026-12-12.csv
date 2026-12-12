@@ -1,3 +1,5 @@
 poll_ts_utc,icao24,callsign,origin_country,time_position,lon,lat,baro_altitude,on_ground,velocity,true_track,vertical_rate,geo_altitude,squawk
 2026-12-12T00:00:46Z,70e071,AIZ302,Cambodia,1797033667,34.8189,32.0391,274.32,False,66.09,121.96,-3.25,365.76,6020
 2026-12-12T00:15:31Z,4bbd08,TKJ539,Turkey,1797034538,35.8964,31.7162,1036.32,False,79.84,80.36,-3.9,1135.38,2355
+2026-12-12T00:30:36Z,14fc25,RWZ015,Russian Federation,1797035435,34.7968,32.0506,388.62,False,70.41,121.25,-3.25,480.06,2370
+2026-12-12T00:30:36Z,4cae18,ITY810,Ireland,1797035436,33.9418,32.5677,3886.2,False,213.21,133.83,-7.48,4015.74,4306
