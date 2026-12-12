@@ -1,10 +1,10 @@
 {
-  "last_run_utc": "2026-12-12T06:30:34Z",
+  "last_run_utc": "2026-12-12T06:45:29Z",
   "sources": {
     "flights": "ok",
-    "metar": "error: <HTTPError 502: 'Bad Gateway'>",
+    "metar": "ok",
     "holidays": "ok",
-    "metar_network": "error: <HTTPError 502: 'Bad Gateway'>",
+    "metar_network": "ok",
     "adsb": "ok",
     "forecast": "ok",
     "opensky_auth": "ok",
