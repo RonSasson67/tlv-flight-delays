@@ -1,0 +1,5 @@
+poll_ts_utc,icao24,callsign,origin_country,time_position,lon,lat,baro_altitude,on_ground,velocity,true_track,vertical_rate,geo_altitude,squawk
+2026-12-13T00:00:43Z,744832,RJA517,Jordan,1797120051,35.1246,31.9075,6316.98,False,193.4,283.85,8.13,6454.14,5605
+2026-12-13T00:00:43Z,4a2183,ISR704,Romania,1797119734,34.8994,31.9935,,True,1.54,241.88,,,2275
+2026-12-13T00:00:43Z,4a0484,ISR746,Romania,1797120050,34.7171,32.0919,883.92,False,100.67,121.42,-2.93,944.88,2236
+2026-12-13T00:00:43Z,4d23e1,CHZ600,Malta,1797120045,34.892,31.9988,,True,5.92,123.75,,,5540
