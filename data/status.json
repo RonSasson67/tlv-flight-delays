@@ -1,12 +1,12 @@
 {
-  "last_run_utc": "2026-12-13T12:00:43Z",
+  "last_run_utc": "2026-12-13T12:15:25Z",
   "sources": {
     "flights": "ok",
     "metar": "ok",
     "holidays": "ok",
     "metar_network": "ok",
     "adsb": "ok",
-    "forecast": "error: URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))",
+    "forecast": "ok",
     "opensky_auth": "ok",
     "opensky_flights": "ok"
   }
