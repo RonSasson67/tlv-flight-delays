@@ -1,12 +1,12 @@
 {
-  "last_run_utc": "2026-12-14T22:45:25Z",
+  "last_run_utc": "2026-12-14T23:00:49Z",
   "sources": {
     "flights": "ok",
-    "metar": "error: <HTTPError 504: 'Gateway Time-out'>",
+    "metar": "ok",
     "holidays": "ok",
     "metar_network": "ok",
     "adsb": "ok",
-    "forecast": "ok",
+    "forecast": "error: <HTTPError 429: 'Too Many Requests'>",
     "opensky_auth": "ok",
     "opensky_flights": "ok"
   }
