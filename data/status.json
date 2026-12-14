@@ -1,12 +1,12 @@
 {
-  "last_run_utc": "2026-12-14T23:00:49Z",
+  "last_run_utc": "2026-12-14T23:15:26Z",
   "sources": {
     "flights": "ok",
     "metar": "ok",
     "holidays": "ok",
     "metar_network": "ok",
     "adsb": "ok",
-    "forecast": "error: <HTTPError 429: 'Too Many Requests'>",
+    "forecast": "ok",
     "opensky_auth": "ok",
     "opensky_flights": "ok"
   }
