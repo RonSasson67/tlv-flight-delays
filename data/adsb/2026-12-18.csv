@@ -1,0 +1,4 @@
+poll_ts_utc,icao24,callsign,origin_country,time_position,lon,lat,baro_altitude,on_ground,velocity,true_track,vertical_rate,geo_altitude,squawk
+2026-12-18T00:00:48Z,73806c,ELY356,Israel,1797552023,34.8811,32.0068,,True,35.5,120.94,,,6224
+2026-12-18T00:00:48Z,738101,ELY2374,Israel,1797552008,34.8773,32.0033,,True,3.86,205.31,,,7626
+2026-12-18T00:00:48Z,738285,ISR182,Israel,1797551752,34.8844,32.0003,,True,1.54,241.88,,,3737
