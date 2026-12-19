@@ -1,0 +1,4 @@
+poll_ts_utc,icao24,callsign,origin_country,time_position,lon,lat,baro_altitude,on_ground,velocity,true_track,vertical_rate,geo_altitude,squawk
+2026-12-19T00:01:09Z,06a2f7,QTR405,Qatar,1797638477,35.8008,31.4357,5006.34,False,169.03,174.41,13.33,5196.84,0762
+2026-12-19T00:01:09Z,744832,RJA517,Jordan,1797638477,35.1254,31.9072,5669.28,False,206.75,283.97,8.45,5890.26,5607
+2026-12-19T00:01:09Z,74482b,RJA119,Jordan,1797638477,35.8079,31.7034,2026.92,False,147.67,260.37,14.31,2156.46,5604
