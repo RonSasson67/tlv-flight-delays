@@ -1,10 +1,10 @@
 {
-  "last_run_utc": "2026-12-20T13:45:31Z",
+  "last_run_utc": "2026-12-20T14:00:46Z",
   "sources": {
     "flights": "ok",
     "metar": "ok",
     "holidays": "ok",
-    "metar_network": "error: IncompleteRead(13974 bytes read, 4778 more expected)",
+    "metar_network": "ok",
     "adsb": "ok",
     "forecast": "ok",
     "opensky_auth": "ok",
