@@ -1,12 +1,12 @@
 {
-  "last_run_utc": "2026-12-21T15:01:02Z",
+  "last_run_utc": "2026-12-21T15:15:32Z",
   "sources": {
     "flights": "ok",
     "metar": "ok",
     "holidays": "ok",
-    "metar_network": "error: <HTTPError 502: 'Bad Gateway'>",
+    "metar_network": "ok",
     "adsb": "ok",
-    "forecast": "error: <HTTPError 429: 'Too Many Requests'>",
+    "forecast": "ok",
     "opensky_auth": "ok",
     "opensky_flights": "ok"
   }
