@@ -1,6 +1,6 @@
 ....................................................................     [100%]
 =============================== warnings summary ===============================
-tests/test_pipeline.py: 4313 warnings
+tests/test_pipeline.py: 4331 warnings
   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
   See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
     warnings.warn(
@@ -14,26 +14,26 @@ tests/test_pipeline.py::test_synthetic_times_constant_offset_no_dst
     f = fl.assign(key=fl["flight_ids"].map(frozenset)).set_index("key").join(t, rsuffix="_true")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-68 passed, 4315 warnings in 426.91s (0:07:06)
-# Delay prediction report — 2026-12-20 04:08 UTC
+68 passed, 4333 warnings in 412.28s (0:06:52)
+# Delay prediction report — 2026-12-21 04:08 UTC
 
-- polls: 823, 10.12 04:18 → 20.12 04:00 UTC
-- physical flights: 5046 (1563 with codeshares), labelled: 3824, canceled: 27
+- polls: 909, 10.12 04:18 → 21.12 04:00 UTC
+- physical flights: 5449 (1697 with codeshares), labelled: 4261, canceled: 30
 - models available: HGB, LGBM, XGB
 
-# Data quality — 2026-12-20 04:08 UTC
+# Data quality — 2026-12-21 04:08 UTC
 
 Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
 
 ## Flags
 
 ⚠️ gap of 135 min between polls, ending 2026-12-10 07:08 UTC
-⚠️ 5 codeshare groups hold two codes of the same airline (distinct flights merged?) e.g. LO155, LY9252, LY9255; LO155, LY9252, LY9255; EY596, EY610, LY9606, LY9613
+⚠️ 3 codeshare groups hold two codes of the same airline (distinct flights merged?) e.g. LO155, LY9252, LY9255; LO155, LY9252, LY9255; BZ441, BZ443
 ⚠️ forecast issue gap of 180 min
 
 ## Polls
 
-961 collector runs seen (823 with board changes), 2026-12-10 04:18 → 2026-12-20 04:00 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
+1057 collector runs seen (909 with board changes), 2026-12-10 04:18 → 2026-12-21 04:00 UTC (expected one every 15 min = 96/day). Runs are detected from data/changes + data/adsb; a run that wrote neither is invisible.
 
 | UTC day | runs | with board changes | expected | largest gap (min) | gaps > 40 min |
 |---|---|---|---|---|---|
@@ -47,11 +47,12 @@ Data: `/home/runner/work/tlv-flight-delays/tlv-flight-delays/data`
 | 2026-12-17 | 96 | 78 | 96 | 15 | 0 |
 | 2026-12-18 | 95 | 85 | 96 | 30 | 0 |
 | 2026-12-19 | 96 | 80 | 96 | 16 | 0 |
-| 2026-12-20 | 17 | 13 | 17 | 15 | 0 |
+| 2026-12-20 | 96 | 88 | 96 | 16 | 0 |
+| 2026-12-21 | 17 | 11 | 17 | 16 | 0 |
 
 ## Sources (data/status.json)
 
-Last run: 2026-12-20T04:00:45Z (8 min ago)
+Last run: 2026-12-21T04:00:45Z (7 min ago)
 
 | source | status |
 |---|---|
@@ -66,10 +67,10 @@ Last run: 2026-12-20T04:00:45Z (8 min ago)
 
 ## Flights
 
-- change rows: 23048, flight numbers: 7666, physical flights: 5046
-- codeshares: 1563 physical flights carry 4183 codes (max 5 codes on one flight); groups holding two codes of the same airline (suspect merge of distinct flights): 5
-- final status seen: 3851 (27 canceled), not final yet: 1195
-- scheduled > 6 h before the last poll but never final (left the board without DEPARTED/LANDED/CANCELED): 29 of 3824 (0.8%)
+- change rows: 26095, flight numbers: 8293, physical flights: 5449
+- codeshares: 1697 physical flights carry 4541 codes (max 5 codes on one flight); groups holding two codes of the same airline (suspect merge of distinct flights): 3
+- final status seen: 4291 (30 canceled), not final yet: 1158
+- scheduled > 6 h before the last poll but never final (left the board without DEPARTED/LANDED/CANCELED): 29 of 4254 (0.7%)
 - estimate (CHPTOL) missing/unparseable: 0 rows, 0 flight numbers in their latest version, 0 final flights without a usable time
 - scheduled time (CHSTOL) unparseable (incl. DST-ambiguous hour): 0 rows
 - duplicate (poll, flight) rows: 0
@@ -89,21 +90,21 @@ Examples of flights that never got a final status:
 | ET8406 | D | JRO | 2026-12-15 04:35 |
 | BZ316 | D | VIE | 2026-12-15 08:55 |
 
-Status values (rows): A/CANCELED: 26, A/DELAYED: 129, A/EARLY: 21, A/FINAL: 3598, A/LANDED: 2940, A/LANDING: 3032, A/NOT FINAL: 3547, D/CANCELED: 14, D/DELAYED: 96, D/DEPARTED: 2864, D/EARLY: 7, D/ON TIME: 6774
+Status values (rows): A/CANCELED: 28, A/DELAYED: 152, A/EARLY: 21, A/FINAL: 4050, A/LANDED: 3271, A/LANDING: 3441, A/NOT FINAL: 3853, D/CANCELED: 16, D/DELAYED: 106, D/DEPARTED: 3201, D/EARLY: 9, D/ON TIME: 7947
 
 ## Weather & forecast coverage
 
-- LLBG METAR: 486 obs, 12-10 01:20 → 12-20 03:50 UTC, largest gap 30 min
-- network METAR: 39143 obs from 90 stations
-- forecast: 239 issues, largest gap 180 min
+- LLBG METAR: 534 obs, 12-10 01:20 → 12-21 03:50 UTC, largest gap 30 min
+- network METAR: 43123 obs from 91 stations
+- forecast: 263 issues, largest gap 180 min
 
 
 ## Q2 · Delay distribution (minutes, actual − scheduled)
 
 | direction   |   count |   mean |   std |   min |   10% |   50% |   90% |   max |
 |:------------|--------:|-------:|------:|------:|------:|------:|------:|------:|
-| A           |    1929 |    6.4 |  37.2 |  -119 |   -22 |    -1 |    38 |   590 |
-| D           |    1895 |   34.7 |  42.7 |  -196 |    11 |    26 |    59 |   609 |
+| A           |    2145 |    6.8 |  38   |  -278 |   -22 |     0 |    39 |   590 |
+| D           |    2116 |   34.8 |  42.3 |  -196 |    11 |    26 |    60 |   609 |
 
 ## Q3/Q4 · Results on the test period
 
@@ -111,34 +112,34 @@ MAE = mean absolute error in minutes (lower is better); within15 = % predicted w
 
 |                 |   horizon_h |   MAE |   bias |   within15 |    n |
 |:----------------|------------:|------:|-------:|-----------:|-----:|
-| B0 on time      |          24 |  31   |  -22   |       36   |  886 |
-| B1 history      |          24 |  22.8 |   -8.6 |       55.8 |  886 |
-| B2 board        |          24 |  30.5 |  -21.5 |       36.2 |  886 |
-| B3 board+offset |          24 |  23.4 |   -9.9 |       54.6 |  886 |
-| HGB             |          24 |  22.5 |   -8.4 |       56.2 |  886 |
-| LGBM            |          24 |  22.6 |   -8.6 |       55.4 |  886 |
-| XGB             |          24 |  22.6 |   -7.3 |       55.5 |  886 |
-| B0 on time      |           6 |  30.4 |  -21.6 |       35.6 |  989 |
-| B1 history      |           6 |  21.7 |   -8.2 |       58   |  989 |
-| B2 board        |           6 |  26.6 |  -19.5 |       39.1 |  989 |
-| B3 board+offset |           6 |  19.1 |   -7.3 |       59.9 |  989 |
-| HGB             |           6 |  19.6 |   -7.4 |       61.3 |  989 |
-| LGBM            |           6 |  19.6 |   -7.6 |       61.3 |  989 |
-| XGB             |           6 |  20.1 |   -7.7 |       59.7 |  989 |
-| B0 on time      |           2 |  30.3 |  -21.6 |       35.6 | 1015 |
-| B1 history      |           2 |  21.5 |   -8.3 |       58.5 | 1015 |
-| B2 board        |           2 |  21.7 |  -16.6 |       52.4 | 1015 |
-| B3 board+offset |           2 |  14.3 |   -5.1 |       74.9 | 1015 |
-| HGB             |           2 |  13.8 |   -5.1 |       76.4 | 1015 |
-| LGBM            |           2 |  13.7 |   -4.8 |       76.4 | 1015 |
-| XGB             |           2 |  14.9 |   -5.3 |       75.2 | 1015 |
-| B0 on time      |           1 |  30.3 |  -21.5 |       35.6 | 1018 |
-| B1 history      |           1 |  21.5 |   -8.3 |       58.5 | 1018 |
-| B2 board        |           1 |  19.8 |  -14.9 |       56.7 | 1018 |
-| B3 board+offset |           1 |  12.3 |   -3.9 |       79.7 | 1018 |
-| HGB             |           1 |  11.8 |   -4.3 |       82.5 | 1018 |
-| LGBM            |           1 |  11.9 |   -4.3 |       81.9 | 1018 |
-| XGB             |           1 |  12.9 |   -4.8 |       80.5 | 1018 |
+| B0 on time      |          24 |  28.7 |  -19.4 |       37.6 | 1018 |
+| B1 history      |          24 |  21.4 |   -5.2 |       55.3 | 1018 |
+| B2 board        |          24 |  28.4 |  -19.1 |       37.7 | 1018 |
+| B3 board+offset |          24 |  21.7 |   -6.7 |       56.1 | 1018 |
+| HGB             |          24 |  20.6 |   -5   |       58.1 | 1018 |
+| LGBM            |          24 |  20.5 |   -5.3 |       57.7 | 1018 |
+| XGB             |          24 |  21   |   -3.8 |       54.4 | 1018 |
+| B0 on time      |           6 |  30.4 |  -21.4 |       36.8 | 1124 |
+| B1 history      |           6 |  22.6 |   -7.6 |       55.9 | 1124 |
+| B2 board        |           6 |  26.3 |  -19.2 |       40.6 | 1124 |
+| B3 board+offset |           6 |  19.4 |   -6.9 |       58.9 | 1124 |
+| HGB             |           6 |  19.7 |   -7.8 |       60.8 | 1124 |
+| LGBM            |           6 |  19.5 |   -7.1 |       60.5 | 1124 |
+| XGB             |           6 |  20.9 |   -7.2 |       58   | 1124 |
+| B0 on time      |           2 |  30.3 |  -21.5 |       37   | 1146 |
+| B1 history      |           2 |  22.4 |   -7.7 |       55.8 | 1146 |
+| B2 board        |           2 |  21.3 |  -16   |       54.1 | 1146 |
+| B3 board+offset |           2 |  14.5 |   -4   |       73.6 | 1146 |
+| HGB             |           2 |  14.2 |   -3.9 |       73.8 | 1146 |
+| LGBM            |           2 |  14.3 |   -4.2 |       74.2 | 1146 |
+| XGB             |           2 |  15.3 |   -4.4 |       73.3 | 1146 |
+| B0 on time      |           1 |  30.3 |  -21.4 |       37.1 | 1149 |
+| B1 history      |           1 |  22.4 |   -7.7 |       56.2 | 1149 |
+| B2 board        |           1 |  19   |  -13.8 |       59.2 | 1149 |
+| B3 board+offset |           1 |  12.1 |   -2.4 |       79.1 | 1149 |
+| HGB             |           1 |  11.5 |   -2.5 |       81   | 1149 |
+| LGBM            |           1 |  11.8 |   -3   |       81.5 | 1149 |
+| XGB             |           1 |  13.1 |   -4.2 |       79.5 | 1149 |
 
 ![MAE by horizon](mae_by_horizon.png)
 
@@ -146,20 +147,20 @@ MAE = mean absolute error in minutes (lower is better); within15 = % predicted w
 
 Minutes of MAE lost when the feature is shuffled — higher = more useful.
 
-|                    |   24h (HGB) |   6h (LGBM) |   2h (LGBM) |   1h (HGB) |
-|:-------------------|------------:|------------:|------------:|-----------:|
-| board_delay        |        0    |        3.18 |       13.1  |      17.49 |
-| direction          |        3.41 |        4.14 |        2.07 |       1.99 |
-| airline            |        1.55 |        1.13 |        0.75 |       0.74 |
-| ib_status          |        0    |        0.07 |        1.32 |       1.67 |
-| load_2h            |        0.55 |        0.5  |        0.62 |       0.53 |
-| hist_airline_mean  |        0.3  |        0.25 |        0.54 |       0.28 |
-| airport            |        0.08 |        0.2  |        0.26 |       0.28 |
-| hist_route_mean    |        0.26 |        0.3  |        0.12 |       0.14 |
-| board_says_delayed |        0    |        0    |        0.24 |       0.2  |
-| rot_slack_min      |        0.06 |        0.02 |        0.18 |       0.15 |
-| fc_wind_speed_10m  |        0.08 |       -0    |        0.05 |       0.07 |
-| fc_wind_gusts_10m  |        0.05 |        0.03 |        0.05 |       0.04 |
+|                    |   24h (LGBM) |   6h (LGBM) |   2h (HGB) |   1h (HGB) |
+|:-------------------|-------------:|------------:|-----------:|-----------:|
+| board_delay        |         0    |        3.13 |      13.15 |      18.27 |
+| direction          |         3.02 |        3.87 |       1.88 |       2.63 |
+| airline            |         1.14 |        0.98 |       0.37 |       0.4  |
+| ib_status          |         0    |        0.03 |       0.91 |       0.94 |
+| load_2h            |         0.52 |        0.44 |       0.37 |       0.34 |
+| airport            |         0.22 |        0.19 |       0.52 |       0.27 |
+| board_says_delayed |         0    |        0.61 |       0.15 |       0.42 |
+| hist_route_mean    |         0.21 |        0.18 |       0.11 |       0.17 |
+| hist_airline_mean  |         0.11 |        0.07 |       0.27 |       0.2  |
+| country            |         0.18 |        0.04 |       0.1  |       0.12 |
+| rot_slack_min      |         0.05 |        0.04 |       0.17 |       0.11 |
+| recent_n           |         0.09 |        0.1  |      -0.03 |       0.02 |
 
 ## Q6 · Is the 80% interval honest?
 
@@ -167,30 +168,30 @@ Share of test flights inside the predicted 80% range (target: 80). "raw" = quant
 
 |                                |   24h |   6h |   2h |   1h |
 |:-------------------------------|------:|-----:|-----:|-----:|
-| raw: inside 80%                |  58.2 | 61.7 | 67.4 | 68.5 |
-| raw: median width (min)        |  36.2 | 34.4 | 28.5 | 24.8 |
-| calibrated: inside 80%         |  73.7 | 76.5 | 80.1 | 79.1 |
-| calibrated: median width (min) |  47.1 | 45.3 | 35.9 | 29.5 |
+| raw: inside 80%                |  61.2 | 61.7 | 64.7 | 66   |
+| raw: median width (min)        |  37.8 | 35.4 | 28.5 | 23.9 |
+| calibrated: inside 80%         |  78.7 | 77.2 | 79   | 80.9 |
+| calibrated: median width (min) |  53   | 47.2 | 36.7 | 31   |
 
 ## Q7 · Learning curve (does more data help?)
 
 |   train_days |   n_train |   MAE |
 |-------------:|----------:|------:|
-|            1 |       367 |  15.2 |
-|            2 |       733 |  14.3 |
-|            3 |      1141 |  13.7 |
-|            5 |      1730 |  12.8 |
-|            7 |      2376 |  11.8 |
+|            1 |       417 |  17   |
+|            2 |       773 |  14.5 |
+|            3 |      1149 |  14.1 |
+|            5 |      1936 |  13   |
+|            7 |      2522 |  11.5 |
 
 ![Learning curve](learning_curve.png)
 
 ## Notes
 
-- 24h: train 11.12–17.12 (2064), test 17.12–20.12 (886)
-- 6h: train 10.12–16.12 (2308), test 16.12–20.12 (989)
-- 2h: train 10.12–16.12 (2366), test 16.12–20.12 (1015)
-- 1h: train 10.12–16.12 (2376), test 16.12–20.12 (1018)
+- 24h: train 11.12–17.12 (2368), test 17.12–21.12 (1018)
+- 6h: train 10.12–17.12 (2609), test 17.12–21.12 (1124)
+- 2h: train 10.12–17.12 (2671), test 17.12–21.12 (1146)
+- 1h: train 10.12–17.12 (2681), test 17.12–21.12 (1149)
 wrote /home/runner/work/tlv-flight-delays/tlv-flight-delays/notebooks/tlv_delays_analysis.ipynb (21 cells)
 [NbConvertApp] Converting notebook notebooks/tlv_delays_analysis.ipynb to notebook
 [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
-[NbConvertApp] Writing 643910 bytes to notebooks/tlv_delays_analysis.ipynb
+[NbConvertApp] Writing 658246 bytes to notebooks/tlv_delays_analysis.ipynb
