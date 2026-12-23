@@ -18,6 +18,7 @@ import gzip
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -276,8 +277,16 @@ def collect_forecast():
             if any(r["issued_utc"] == issued for r in csv.DictReader(f)):
                 print("forecast: already stored this hour")
                 return
-    res = get_json(FORECAST_URL, {"latitude": 32.011, "longitude": 34.887, "hourly": ",".join(FORECAST_VARS),
-                                  "wind_speed_unit": "kn", "forecast_hours": 48, "timezone": "GMT"})
+    params = {"latitude": 32.011, "longitude": 34.887, "hourly": ",".join(FORECAST_VARS),
+              "wind_speed_unit": "kn", "forecast_hours": 48, "timezone": "GMT"}
+    try:
+        res = get_json(FORECAST_URL, params)
+    except urllib.error.HTTPError as e:  # shared GitHub IPs sometimes hit Open-Meteo's rate limit
+        if e.code != 429:
+            raise
+        import time
+        time.sleep(15)
+        res = get_json(FORECAST_URL, params)
     h = res["hourly"]
     rows = [[issued, h["time"][i] + "Z"] + [h[v][i] for v in FORECAST_VARS] + [POLL_TS] for i in range(len(h["time"]))]
     append_csv(p, ["issued_utc", "valid_utc"] + FORECAST_VARS + ["fetched_utc"], rows)
