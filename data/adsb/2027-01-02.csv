@@ -1,2 +1,3 @@
 poll_ts_utc,icao24,callsign,origin_country,time_position,lon,lat,baro_altitude,on_ground,velocity,true_track,vertical_rate,geo_altitude,squawk
 2027-01-02T01:00:43Z,7386c0,AYAL,Israel,1798851653,34.0094,31.7842,9067.8,False,180.08,320.22,0,9364.98,1516
+2027-01-02T01:15:42Z,7386c0,AYAL,Israel,1798852097,33.9732,31.6702,9067.8,False,203.22,72.62,0.98,,1516
