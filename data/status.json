@@ -1,7 +1,7 @@
 {
-  "last_run_utc": "2027-01-02T04:30:41Z",
+  "last_run_utc": "2027-01-02T04:45:29Z",
   "sources": {
-    "flights": "ok",
+    "flights": "error: <HTTPError 404: 'Not Found'>",
     "metar": "ok",
     "holidays": "ok",
     "metar_network": "ok",
